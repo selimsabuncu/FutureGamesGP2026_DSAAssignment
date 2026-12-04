@@ -1,13 +1,30 @@
-﻿using Environment.Tasks;
+﻿using Environment;
+using Environment.Tasks;
 using UnityEngine;
 
-namespace Environment {
-    public class Computer : MonoBehaviour, IInteractable {
-        [SerializeField]
-        private Task testTask = null; // Put your stack/queue here :)
+public class Computer : MonoBehaviour, IInteractable
+{
+    [SerializeField]
+    private Task testTask = null;
 
-        public void OnInteract() {
+    private void Start()
+    {
+        //reset the queue state at the start of the scene
+        if (testTask is TaskQueue queueTask)
+        {
+            queueTask.InitializeQueue();
+        }
+    }
+
+    public void OnInteract()
+    {
+        if (testTask != null)
+        {
             testTask.Execute();
+        }
+        else
+        {
+            Debug.LogError("[Computer]: No Task assigned to testTask.");
         }
     }
 }
